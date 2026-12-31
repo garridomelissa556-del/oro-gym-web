@@ -809,3 +809,33 @@ footer strong { color: var(--gold); }
   animation: scrollArrow 1.5s ease-in-out infinite;
   opacity: 0.6;
 }
+
+/* Navegación fija y controles accesibles en pantallas pequeñas */
+html { scroll-padding-top: 84px; }
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+@media (max-width: 650px) {
+  header { padding: 8px 12px; gap: 12px; }
+  header img { height: 40px; }
+  nav {
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 14px;
+  }
+  nav a { font-size: 13px; padding: 6px 0; }
+  html { scroll-padding-top: 112px; }
+  .hero { padding-top: 120px; }
+}
+@media (max-width: 400px) {
+  .schedule-grid { grid-template-columns: 1fr; }
+  header img { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .fade-in { opacity: 1; transform: none; }
+}
